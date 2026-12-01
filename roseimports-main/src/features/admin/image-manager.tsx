@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FallbackImage } from "@/components/fallback-image";
 import {
   useRef,
   useState,
@@ -442,7 +442,7 @@ export function ImageManager({
                   className="group"
                 >
                   <div className="relative aspect-square overflow-hidden rounded-md border border-line bg-ivory-deep">
-                    <Image
+                    <FallbackImage
                       src={imageUrl(
                         image.storage_path,
                       )}

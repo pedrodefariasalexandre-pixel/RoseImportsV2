@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FallbackImage } from "@/components/fallback-image";
 import Link from "next/link";
 
 /**
@@ -48,7 +48,7 @@ export function Logo({
           className={`relative h-10 w-[70px] shrink-0 overflow-hidden sm:h-12 sm:w-[84px] lg:h-14 lg:w-[98px] ${imageClassName}`}
           aria-hidden
         >
-          <Image
+          <FallbackImage
             src="/logo-header-black.webp"
             alt=""
             width={512}
@@ -79,7 +79,7 @@ export function Logo({
       className={`inline-block transition-opacity hover:opacity-80 ${className}`}
       aria-label={href === "/" ? "Rose Imports — página inicial" : "Painel Rose Imports"}
     >
-      <Image
+      <FallbackImage
         src={isFull ? "/logo.png" : "/logo-mark.png"}
         alt="Rose Imports"
         width={isFull ? 450 : 240}

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FallbackImage } from "@/components/fallback-image";
 import Link from "next/link";
 
 const ITEMS = [
@@ -59,7 +59,7 @@ export function CategoryCircles() {
                 group-hover:shadow-[0_14px_35px_rgba(0,0,0,0.10)]
               "
             >
-              <Image
+              <FallbackImage
                 src={item.image}
                 alt={item.alt}
                 fill
