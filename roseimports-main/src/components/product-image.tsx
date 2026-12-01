@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FallbackImage } from "@/components/fallback-image";
 import { useState } from "react";
 import { imageUrl } from "@/lib/images";
 
@@ -36,7 +36,7 @@ export function ProductImage({
   }
 
   return (
-    <Image
+    <FallbackImage
       src={imageUrl(path)}
       alt={alt}
       fill
@@ -44,7 +44,7 @@ export function ProductImage({
       priority={priority}
       loading={priority ? undefined : "lazy"}
       className={className}
-      onError={() => setFailedPath(path)}
+      onFinalError={() => setFailedPath(path)}
     />
   );
 }

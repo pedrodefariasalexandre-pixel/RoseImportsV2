@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { FallbackImage } from "@/components/fallback-image";
 import Link from "next/link";
 import { about } from "@/lib/config/site";
 import { whatsappContactUrl } from "@/lib/whatsapp";
@@ -48,7 +48,7 @@ export default function SobreNosPage() {
         <figure className="relative mx-auto w-full max-w-lg lg:max-w-none">
           <div className="absolute -inset-5 -z-10 rounded-[2.5rem] bg-rose-wash/80 sm:-inset-7" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-ivory-deep shadow-[0_24px_70px_rgba(25,20,19,0.14)]">
-            <Image
+            <FallbackImage
               src="/sobre/rose-retrato-natural.png"
               alt="Atendimento da Rose Imports"
               fill
