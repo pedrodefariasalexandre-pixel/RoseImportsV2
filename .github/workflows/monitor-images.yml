@@ -1,0 +1,24 @@
+name: Monitor de imagens
+
+# Detecta 402 no otimizador da Vercel e imagens do Supabase fora do ar.
+# Se falhar, o GitHub envia e-mail ao dono do repositório.
+on:
+  schedule:
+    - cron: "0 1 * * *" # todo dia às 22h (horário de Brasília, UTC-3)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verifica imagens em produção
+        working-directory: roseimports-main
+        run: npx --yes tsx@4.19.2 scripts/monitor-images.mts
