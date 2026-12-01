@@ -84,8 +84,15 @@ async function main() {
   }
 
   // 1) Otimizador da Vercel: 402 = cota esgotada.
+  // Uma largura por imagem de origem, para variar as imagens checadas.
+  const oneWidthPerSource = new Map<string, string>();
+  for (const path of optimized) {
+    const src = new URL(path, SITE).searchParams.get("url") ?? path;
+    if (!oneWidthPerSource.has(src)) oneWidthPerSource.set(src, path);
+  }
+  const toCheck = [...oneWidthPerSource.values()].slice(0, MAX_OPTIMIZED_CHECKS);
   let optimizedOk = 0;
-  for (const path of [...optimized].slice(0, MAX_OPTIMIZED_CHECKS)) {
+  for (const path of toCheck) {
     const url = SITE + path;
     try {
       const res = await request(url);
@@ -116,7 +123,7 @@ async function main() {
     }),
   );
 
-  const checkedOptimized = Math.min(optimized.size, MAX_OPTIMIZED_CHECKS);
+  const checkedOptimized = toCheck.length;
   const lines = [
     `## Monitor de imagens — ${SITE}`,
     "",
